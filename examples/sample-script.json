@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "recordedAt": "2024-01-15T14:30:00.000Z",
+    "url": "https://example.com/login",
+    "title": "用户登录 - Example",
+    "duration": 8500
+  },
+  "actions": [
+    {
+      "id": "action-001",
+      "type": "navigate",
+      "selector": null,
+      "value": "https://example.com/login",
+      "timestamp": 0,
+      "description": "导航到: https://example.com/login"
+    },
+    {
+      "id": "action-002",
+      "type": "input",
+      "selector": {
+        "css": "input[name='username']",
+        "xpath": "//input[@name='username']",
+        "semantic": {
+          "role": "textbox",
+          "label": "用户名",
+          "text": null,
+          "testid": "username-input"
+        }
+      },
+      "value": "admin",
+      "timestamp": 1200,
+      "description": "在用户名输入框中输入: admin"
+    },
+    {
+      "id": "action-003",
+      "type": "input",
+      "selector": {
+        "css": "input[name='password']",
+        "xpath": "//input[@name='password']",
+        "semantic": {
+          "role": "textbox",
+          "label": "密码",
+          "text": null,
+          "testid": "password-input"
+        }
+      },
+      "value": "[REDACTED]",
+      "timestamp": 2500,
+      "description": "在密码输入框中输入: [REDACTED]"
+    },
+    {
+      "id": "action-004",
+      "type": "click",
+      "selector": {
+        "css": "#login-btn",
+        "xpath": "//button[@id='login-btn']",
+        "semantic": {
+          "role": "button",
+          "label": null,
+          "text": "登录",
+          "testid": "login-button"
+        }
+      },
+      "value": null,
+      "timestamp": 3800,
+      "description": "点击登录按钮"
+    },
+    {
+      "id": "action-005",
+      "type": "wait",
+      "selector": null,
+      "value": 2000,
+      "timestamp": 5800,
+      "description": "等待页面跳转"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "browser-recorder-player",
+  "version": "1.0.0",
+  "description": "Execute browser recorder scripts in Node.js environment",
+  "main": "player.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": ["browser", "recorder", "automation", "playback"],
+  "license": "MIT"
+}

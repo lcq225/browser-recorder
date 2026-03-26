@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browser Recorder</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 320px;
+      min-height: 200px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f8f9fa;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    
+    .status-section {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #666;
+    }
+    
+    .status-dot.recording {
+      background: #ff4444;
+      animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    
+    .status-text {
+      font-size: 14px;
+      color: #333;
+    }
+    
+    .action-count {
+      font-size: 48px;
+      font-weight: 700;
+      color: #667eea;
+    }
+    
+    .action-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    
+    .buttons {
+      padding: 0 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-record {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .btn-record:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-record.active {
+      background: #ff4444;
+    }
+    
+    .btn-stop {
+      background: #ff4444;
+      color: white;
+    }
+    
+    .btn-stop:hover {
+      background: #cc0000;
+    }
+    
+    .btn-view-script {
+      background: white;
+      color: #333;
+      border: 1px solid #ddd;
+    }
+    
+    .btn-view-script:hover {
+      background: #f0f0f0;
+    }
+    
+    .btn-play {
+      background: #48bb78;
+      color: white;
+    }
+    
+    .btn-play:hover {
+      background: #38a169;
+    }
+    
+    .info-section {
+      padding: 16px 20px;
+      background: #fff;
+      border-top: 1px solid #eee;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+    
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .info-value {
+      color: #333;
+      font-weight: 500;
+    }
+    
+    .shortcuts {
+      padding: 12px 20px;
+      background: #f8f9fa;
+      font-size: 11px;
+      color: #888;
+    }
+    
+    .shortcuts kbd {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Browser Recorder</h1>
+    <p>录制浏览器操作，生成 AI 脚本</p>
+  </div>
+  
+  <div class="status-section">
+    <div class="status-indicator">
+      <div class="status-dot" id="statusDot"></div>
+      <span class="status-text" id="statusText">空闲</span>
+    </div>
+    <div class="action-count" id="actionCount">0</div>
+    <div class="action-label">已录制操作</div>
+  </div>
+  
+  <div class="buttons">
+    <button class="btn-record" id="recordBtn">开始录制</button>
+    <button class="btn-view-script" id="viewScriptBtn" disabled>查看脚本</button>
+    <button class="btn-play" id="playBtn" disabled>回放测试</button>
+  </div>
+  
+  <div class="info-section">
+    <div class="info-item">
+      <span>录制页面</span>
+      <span class="info-value" id="pageUrl">-</span>
+    </div>
+    <div class="info-item">
+      <span>录制时长</span>
+      <span class="info-value" id="duration">-</span>
+    </div>
+  </div>
+  
+  <div class="shortcuts">
+    <kbd>Esc</kbd> 停止录制（页面内）
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

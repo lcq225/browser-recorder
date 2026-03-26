@@ -1,0 +1,10 @@
+{
+  "extension_name": {
+    "message": "Browser Recorder",
+    "description": "Extension name"
+  },
+  "extension_description": {
+    "message": "录制浏览器操作，生成 AI 可识别的脚本",
+    "description": "Extension description"
+  }
+}
